@@ -1,0 +1,44 @@
+{
+  "name": "cat-chaos",
+  "version": "1.0.0",
+  "description": "Cat Chaos",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "build": "electron-builder --win --config.asar=false",
+    "build:portable": "electron-builder --win portable --config.asar=false"
+  },
+  "build": {
+    "appId": "com.catchaos.game",
+    "productName": "Cat Chaos",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "app": "."
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "server.js",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [],
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "portable": {
+      "artifactName": "CatChaos-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
